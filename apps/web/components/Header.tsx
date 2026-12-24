@@ -6,7 +6,6 @@ import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
 
 const tabs = [
-  { href: "/stores", label: "Pet Stores" },
   { href: "/clinics", label: "Vet Clinics" },
   { href: "/pets", label: "My Pets" },
 ];
@@ -18,13 +17,13 @@ export default function Header() {
 
   async function logOut() {
     await supabase.auth.signOut();
-    router.push("/stores");
+    router.push("/clinics");
   }
 
   return (
     <header className="border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <Link href="/stores" className="text-xl font-bold text-emerald-700">
+        <Link href="/clinics" className="text-xl font-bold text-emerald-700">
           Mipets
         </Link>
         <nav className="flex items-center gap-1">
